@@ -1,0 +1,16 @@
+# Forza LF in tutti i file di testo, indipendentemente dall'OS
+* text=auto eol=lf
+
+# File binari (nessuna conversione)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.svg text eol=lf
+*.db binary
+*.exe binary
+*.dll binary
+*.jar binary
+*.pdb binary
+*.lib binary
+*.msix binary
