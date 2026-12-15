@@ -185,39 +185,45 @@ Se modifichi la configurazione nativa, verifica che PRAGMA cipher_version restit
 altrimenti il DatabaseService blocca l'apertura del DB.
 ---
 
-### 6. Struttura del codice
+## `📁 Struttura del codice`
+
+```markdown
+## 📁 Struttura del codice
+
+```text
 lib/
-├── main.dart                  # Entry point, window setup, tray, auto-lock
+├── main.dart                       Entry point, window setup, tray, auto-lock
 ├── models/
-│   └── vault_item.dart        # Modello con toMap/fromMap
+│   └── vault_item.dart             Modello con toMap/fromMap
 ├── screens/
-│   ├── splash_screen.dart     # Avvio e routing iniziale
-│   ├── unlock_screen.dart     # Master Password + TOTP
-│   ├── dashboard_screen.dart  # Griglia elementi
-│   ├── add_edit_item_screen.dart
-│   ├── item_detail_screen.dart
-│   └── settings_screen.dart   # Tema, sfondo, sicurezza, export
+│   ├── splash_screen.dart          Avvio e routing iniziale
+│   ├── unlock_screen.dart          Master Password + TOTP
+│   ├── dashboard_screen.dart       Griglia elementi
+│   ├── add_edit_item_screen.dart   Creazione/modifica elemento
+│   ├── item_detail_screen.dart     Dettaglio elemento
+│   └── settings_screen.dart        Tema, sfondo, sicurezza, export
 ├── services/
-│   ├── security_service.dart  # Argon2id + salt
-│   ├── database_service.dart  # SQLCipher + verifica chiave
-│   ├── vault_service.dart     # CRUD su VaultItem
-│   ├── totp_service.dart      # TOTP + recovery codes
-│   ├── auto_lock_service.dart # Timer inattività
-│   ├── settings_service.dart  # Preferenze UI
-│   ├── tray_service.dart      # System Tray (Windows)
-│   ├── profile_service.dart   # Metadati profilo
-│   └── paths_service.dart     # Path app, salt, DB, immagini
+│   ├── security_service.dart       Argon2id + salt
+│   ├── database_service.dart       SQLCipher + verifica chiave
+│   ├── vault_service.dart          CRUD su VaultItem
+│   ├── totp_service.dart           TOTP + recovery codes
+│   ├── auto_lock_service.dart      Timer inattività
+│   ├── settings_service.dart       Preferenze UI
+│   ├── tray_service.dart           System Tray (Windows)
+│   ├── profile_service.dart        Metadati profilo
+│   └── paths_service.dart          Path app, salt, DB, immagini
 ├── theme/
-│   └── vaultek_colors.dart    # Palette, gradienti, contesto colori
+│   └── vaultek_colors.dart         Palette, gradienti, contesto colori
 └── widgets/
-    ├── app_background.dart    # Sfondo animato + palette
-    ├── glass_card.dart        # Card Glassmorphism
-    ├── hover_scale.dart       # Hover desktop
-    ├── glitch_effect.dart     # Glitch RGB event-driven
-    ├── secret_field.dart      # Campo con reveal
-    ├── item_actions_sheet.dart
-    ├── vault_item_card.dart
-    └── app_logo.dart
+    ├── app_background.dart         Sfondo animato + palette
+    ├── glass_card.dart             Card Glassmorphism
+    ├── hover_scale.dart            Hover desktop
+    ├── glitch_effect.dart          Glitch RGB event-driven
+    ├── secret_field.dart           Campo con reveal
+    ├── item_actions_sheet.dart     Menu contestuale elemento
+    ├── vault_item_card.dart        Card nella griglia
+    └── app_logo.dart               Logo animato
+```
 ---
 
 ### 7. Convenzioni del progetto
@@ -228,6 +234,7 @@ lib/
 - Commenti in italiano per coerenza con il resto del codice.
 - Nessuna nuova dipendenza senza giustificazione esplicita.
 - VaultItem con toMap/fromMap per la serializzazione.
+
 ---
 
 ### 8. Flusso di sviluppo consigliato
@@ -236,6 +243,7 @@ lib/
 3.Dopo ogni modifica al DB, verifica che PRAGMA cipher_version restituisca un valore valido.
 4.Non committare mai vaultek.db, vaultek_salt.bin, profile.json o file .env.
 5.Usa il .gitignore fornito per escludere build artifacts e file IDE.
+
 ---
 
 ### 9. Branches
@@ -243,6 +251,7 @@ lib/
 |-----------|-----------|
 | main | Codice sorgente (questo repo) |
 | release | Installer Windows + versione portable |
+
 ---
 
 ### 👤 Guida per l'utente
@@ -254,7 +263,6 @@ Primo avvio
    - Inserisci il codice a 6 cifre per confermare.
    - Salva i codici di recupero in un luogo sicuro: sono l'unico modo per accedere se perdi l'authenticator.
 4. Accedi — d'ora in poi ti basteranno Master Password + codice TOTP.
----
 
 ### Aggiungere un elemento
 1. Dalla dashboard, tocca + (o il pulsante "Nuovo elemento").
@@ -266,20 +274,21 @@ Primo avvio
 
 3. Compila i campi e salva.
 4. L'elemento apparirà nella griglia della dashboard.
----
+   
 
 ### Consultare un elemento
 - Click su una card per aprire il dettaglio.
 - I campi sensibili sono mascherati di default; usa l'icona 👁️ per rivelarli.
 - Puoi copiare un campo negli appunti con un tap.
 -Puoi modificare o eliminare dal dettaglio o dal menu contestuale.
----
+
 
 ### Blocco e sblocco
 - L'app si blocca automaticamente dopo N minuti di inattività (configurabile in Impostazioni).
 - Puoi bloccare manualmente dal menu del tray o dalla dashboard.
 - Alla chiusura della finestra, l'app resta nel tray (stile Steam) — non si chiude davvero.
 - Per uscire completamente, usa "Esci" dal menu del tray.
+
 ---
 
 ### Impostazioni
@@ -292,6 +301,7 @@ Apri Impostazioni dalla dashboard per:
 | Dati | Esporta l'intero archivio in un file di testo in chiaro |
 
 ⚠️ Attenzione all'export — il file generato contiene tutte le credenziali in chiaro. Conservalo in un luogo sicuro, non condividerlo, non lasciarlo su un dispositivo condiviso.
+
 ---
 
 ### Backup e trasferimento
@@ -301,6 +311,7 @@ Apri Impostazioni dalla dashboard per:
   _Windows: %APPDATA%\com.example\vaultek\
   _Android: directory privata dell'app
 - Copia entrambi i file per un backup completo e cifrato.
+  
 ---
 
 ### Struttura del progetto
@@ -318,6 +329,7 @@ Apri Impostazioni dalla dashboard per:
 | ├── web/ | # Runner Web |
 | ├── pubspec.yaml | # Dipendenze e configurazione |
 | └── README.md | # Questo file |
+
 ---
 
 ### 🗺️ Roadmap
@@ -330,6 +342,7 @@ Apri Impostazioni dalla dashboard per:
 □ Fase 7 — Porting Android (Keystore, layout responsive, gestione back).
 □ Fase 8 — Backup automatico cifrato opzionale.
 □ Fase 9 — Auto-compilazione credenziali (estensione browser).
+
 ---
 
 ### ⚠️ Note e limiti
@@ -339,6 +352,7 @@ Apri Impostazioni dalla dashboard per:
 - Windows-first — il porting Android è in roadmap e segue le fasi Windows.
 - Export in chiaro — l'export è intenzionalmente in chiaro (per portabilità), ma va protetto manualmente.
 - SQLCipher obbligatorio — l'app rifiuta di aprire il DB se SQLCipher non è caricato.
+  
 ---
 
 ### 📜 Licenza
