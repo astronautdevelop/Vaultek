@@ -180,9 +180,12 @@ flutter build apk --release
 # Android (App Bundle)
 flutter build appbundle --release
 
+---
+
 Nota su SQLCipher — il pacchetto sqlite3 + sqflite_common_ffi usa una build di SQLite con SQLCipher integrato. 
 Se modifichi la configurazione nativa, verifica che PRAGMA cipher_version restituisca una versione non vuota, 
 altrimenti il DatabaseService blocca l'apertura del DB.
+
 ---
 
 ## `📁 Struttura del codice`
