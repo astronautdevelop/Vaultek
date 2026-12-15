@@ -85,36 +85,17 @@ Sostituisce la vecchia applicazione Python (tkinter + SQLite in chiaro) con un'a
 ---
 
 ## 🛡️ Architettura di sicurezza
-┌─────────────────────────────────────────────────────────────┐
-│ MASTER PASSWORD │
-└──────────────────────────────┬──────────────────────────────┘
-│
-▼
-┌─────────────────────┐
-│ Argon2id KDF │
-│ 100 MB · 2 iter · │
-│ parallelismo 2 │
-│ 32 byte │
-└──────────┬──────────┘
-│
-▼
-┌─────────────────────┐
-│ Chiave di cifratura│
-│ (base64, 32 B) │
-└──────────┬──────────┘
-│
-▼
-┌─────────────────────┐
-│ SQLCipher (AES- │
-│ 256) su .db │
-└──────────┬──────────┘
-│
-▼
-┌─────────────────────┐
-│ PRAGMA cipher_ │
-│ version + verifica │
-│ attiva della chiave│
-└─────────────────────┘
+
+```mermaid
+flowchart TD
+    MP["Master Password"] --> ARG["Argon2id KDF<br/>100 MB · 2 iterazioni<br/>parallelismo 2 · 32 byte"]
+    ARG --> KEY["Chiave di cifratura<br/>base64, 32 byte"]
+    KEY --> SQL["SQLCipher AES-256<br/>su vaultek.db"]
+    SQL --> VER["PRAGMA cipher_version<br/>+ SELECT count(*) FROM sqlite_master"]
+    VER --> OK{"Chiave valida?"}
+    OK -- Sì --> ACC["Accesso al database"]
+    OK -- No --> FAIL["Unlock fallito"]
+```
 
 **Flusso di unlock:**
 
