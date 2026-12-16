@@ -155,21 +155,25 @@ git clone https://github.com/<tuo-utente>/vaultek.git
 cd vaultek
 
 ### 2. Installa le dipendenze
+```bash
 flutter pub get
-
+```
 ### 3. Avvia in modalità sviluppo
 # Windows (target principale)
+```bash
 flutter run -d windows
-
+```
 # Android (fase futura)
+```
 flutter run -d android
-
+```
 # Lista dei dispositivi disponibili
 flutter devices
 
 ### 4. Test
+```
 flutter test
-
+```
 ### 5. Build di release
 # Windows
 flutter build windows
