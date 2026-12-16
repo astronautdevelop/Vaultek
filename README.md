@@ -159,19 +159,19 @@ cd vaultek
 flutter pub get
 ```
 ### 3. Avvia in modalità sviluppo
-# Windows (target principale)
+Windows (target principale)
 ```bash
 flutter run -d windows
 ```
 # Android (fase futura)
-```
+```bash
 flutter run -d android
 ```
 # Lista dei dispositivi disponibili
 flutter devices
 
 ### 4. Test
-```
+```bash
 flutter test
 ```
 ### 5. Build di release
@@ -179,11 +179,13 @@ flutter test
 flutter build windows
 
 # Android (APK)
+```bash
 flutter build apk --release
-
+```
 # Android (App Bundle)
+```bash
 flutter build appbundle --release
-
+```
 ---
 
 Nota su SQLCipher — il pacchetto sqlite3 + sqflite_common_ffi usa una build di SQLite con SQLCipher integrato. 
