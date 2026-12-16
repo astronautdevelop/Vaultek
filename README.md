@@ -342,15 +342,15 @@ Apri Impostazioni dalla dashboard per:
 ---
 
 ### 🗺️ Roadmap
-☑ Fase 1 — Architettura di sicurezza (Argon2id, SQLCipher, TOTP).
-☑ Fase 2 — CRUD VaultItem + categorie.
-☑ Fase 3 — UI Glassmorphism, temi, sfondi animati.
-☑ Fase 4 — System Tray, auto-lock, chiusura in background (Windows).
-☑ Fase 5 — Export archivio, impostazioni complete.
-□ Fase 6 — Import da un altro dispositivo.
-□ Fase 7 — Porting Android (Keystore, layout responsive, gestione back).
-□ Fase 8 — Backup automatico cifrato opzionale.
-□ Fase 9 — Auto-compilazione credenziali (estensione browser).
+- ☑ Fase 1 — Architettura di sicurezza (Argon2id, SQLCipher, TOTP).
+- ☑ Fase 2 — CRUD VaultItem + categorie.
+- ☑ Fase 3 — UI Glassmorphism, temi, sfondi animati.
+- ☑ Fase 4 — System Tray, auto-lock, chiusura in background (Windows).
+- ☑ Fase 5 — Export archivio, impostazioni complete.
+- □ Fase 6 — Import da un altro dispositivo.
+- □ Fase 7 — Porting Android (Keystore, layout responsive, gestione back).
+- □ Fase 8 — Backup automatico cifrato opzionale.
+- □ Fase 9 — Auto-compilazione credenziali (estensione browser).
 
 ---
 
